@@ -26,7 +26,7 @@ The code of the reference core at 1.62 (`mcm-tortoise-vmangos-core` `3bceeea68`)
 | 18 | D.1: `OnMcmHook(id, args)` with modules answering | Hooks from id 16 are guarded by `McmWantHook`; out fields written through `const_cast` of `McmHookArgs const*` |
 | 19 | D.1 rule: a new hook is never a new virtual | Minors 59 and 60 appended three virtuals to `SpellScript` / `AuraScript` |
 | 20 | D.4: rows layer as module `mod-p5` with 47 inert features | Not part of the interface; the registries it needs are D.6 (row translators, target types, world hooks) |
-| 21 | E.1: LabRoll / LabScale / LabClock / ServerTrace / `McmRegisterCommands` behind `McmSeams.h` | Lab seams are `McmLab.h` functions in the core (exported); `McmSeams.h` holds only the two observer macros; commands are registered by `mod-lab` as a `CommandScript`; no ServerTrace, no `McmRegisterCommands` |
+| 21 | E.1: LabRoll / LabScale / LabClock / ServerTrace / `McmRegisterCommands` behind `McmSeams.h` | Lab seams are `McmLab.h` functions in the core (exported); `McmSeams.h` holds only the two observer macros; commands are registered by `mod-lab` as a `CommandScript`; ServerTrace is present since API 1.66 (`ServerTrace::ITraceSink`, E.6), no `McmRegisterCommands` |
 | 22 | E.4 / F.3: `tools/mcm/upstream_series_gate.py` | Not in `tools/mcm/` |
 | 23 | F: 17-patch series + `install.ps1` | The layer lives as commits on the core branch; no regenerated series at 1.62 |
 | 24 | Open decision 2: "patch 14 minor 1, patch 15 minor 2" | Minor 62 |

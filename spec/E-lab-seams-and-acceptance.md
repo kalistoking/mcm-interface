@@ -39,3 +39,12 @@ Boot (Windows lab; card names a-d of the 2026-12-15 spec kept):
 | e | guarded hook reaches a module | the module's own line from inside `OnMcmHook` for an id it asked for with `McmWantHook` |
 
 Per minor bump the change MUST carry: the new id / export / capability, the paragraph in the core's adapter text, `abi_dump --check` clean, and `gen_exports --check` clean on the module build.
+
+## E.6 The server trace seam (API 1.66, part of the 1.0 surface)
+The core exposes an observer interface, `ServerTrace::ITraceSink` (`src/game/Maps/ServerTrace.h`), and the inline forwarders `ServerTrace::*` that the game code calls at its trace points (AI and EventAI decisions, script steps, spells and auras, threat tops, map/world life cycle, crash flush).
+- **Sink and flags**: `ServerTrace::SetSink(ITraceSink*)` installs the one sink (a module, normally `mod-lab`); `ServerTrace::On()` is the hot-path flag the sink drives (with no sink or the trace off every call site costs one relaxed load); `ServerTrace::Generation()` counts off to on switches; `ServerTrace::g_test` gates the test-only mechanics. `ServerTrace::MapTag` tags the log thread with the running map and instance.
+- **Sink rules**: a sink MUST NOT call back into game code that can run script, move units or change state; it only reads and writes its own files. Hooks run on the map update threads, so the sink MUST be thread safe.
+- **Data in the core**: `ScriptInfo::trace_table` / `trace_step` (padding-fill members, B.7: advisory), `Spell::m_bIsBeingCancelled` (tail of `Spell`), and the per-threat-list top, which the core keeps in its own side table, not in `ThreatManager`.
+- **Commands** (implemented by the sink module, not by the core): `.trace on|off|status|mark <text>|state|scene|clear|at`; `.trace mark` replies `trace mark <text> | map <id> instance <id> file <name>`.
+- **Conf**: `ServerTrace.Enable`, `ServerTrace.Dir`, `ServerTrace.BossEntries` (mangosd.conf; `mod-lab.conf` for the module).
+- **Acceptance**: a trace-on run writes a file per map and instance; `.trace mark` produces the reply above and a mark line; with the trace off no file appears and no hook behaves differently.

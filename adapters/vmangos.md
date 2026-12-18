@@ -11,8 +11,8 @@ Repository `mcm-tortoise-vmangos-core` (remote `upstream` = vmangos/core), branc
 | export list | `src/mangosd/mcm_exports.def`, ~7.1k entries, from `modules/mcm_export_classes.txt` (79 lines) and `modules/mcm_export_symbols.txt` (69 lines) |
 | capabilities | 15 (D.5) |
 | contract text in the core | `MCM-ADAPTER.md` (one paragraph per minor from 48 on), `tools/mcm/README.md` (exports) |
-| lab module | `modules/mod-lab` (commands `.debug clock`, `.debug timescale`, `.lab roll`, `.lab pick`, `.trace mark`, `.trace status`; see its README) |
-| observer seams | `McmSeams.h` empty (no ServerTrace) |
+| lab module | `modules/mod-lab` (commands `.debug clock`, `.debug timescale`, `.lab roll`, `.lab pick`, `.trace on|off|status|mark|state|scene|clear|at`; see its README) |
+| observer seams | `McmSeams.h` empty; ServerTrace seam since 1.66 (E.6) |
 | battleground types for modules | type and queue ids 4..7 (`MAX_BUILTIN_BATTLEGROUND_TYPE_ID` = 4); 8 level brackets since minor 47 |
 | WorldSafeLocs | alias registries (minors 53, 55) for a data set that numbers `WorldSafeLocs.dbc` differently |
 
