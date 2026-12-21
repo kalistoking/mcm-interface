@@ -3,9 +3,9 @@
 State at API 1.77 (reference core `mcm-tortoise-vmangos-core`, `main` at `14de21df7`, 2026-12-21; each statement below was checked against that code). "Frozen" = changing it is a major change (every module rebuilt) or breaks the acceptance checks; "moving" = expected to change within major 1, or not yet settled.
 
 ## G.0 Freeze state
-- The tag `mcm-api-1.0` exists on the core (annotated, 2026-12-19, commit `ac3682aa7`, API **1.73**; message: installer proof devops-490, 150/150 modules, gates green). It is an ancestor of `main`; 57 first-parent steps lie between the tag and `14de21df7`. It is the default baseline of `tools/mcm/abi_diff.py`; with the tag present `abi/pre-freeze-corrections.txt` is refused (and the file was removed, `54ff68e5b`).
+- The tag `mcm-api-1.0` exists on the core (annotated, 2026-12-19, commit `ac3682aa7`, API **1.73**; message: installer proof, 150/150 modules, gates green). It is an ancestor of `main`; 57 first-parent steps lie between the tag and `14de21df7`. It is the default baseline of `tools/mcm/abi_diff.py`; with the tag present `abi/pre-freeze-corrections.txt` is refused (and the file was removed, `54ff68e5b`).
 - The frozen contract is the contract at 1.73. Minors 74-77 came after the tag and are additive (CHANGES.md): the runtime module swap (74, 75), the instance-scoped lab knobs (76), the character-creation and event exports (77).
-- The ticket MCM-1328 ("freeze MCM API 1.0 once the first version of the repos and the database is done") is still open (state To do, unassigned, 2026-12-21). The tag was cut ahead of it; what the ticket still asks for is the record in the repo and the follow-ups it lists (MCM-1288 spec chapters into the repo: this repository; MCM-1289 distribution; MCM-1299 post-1.0 checks). Whether the tag already counts as "the freeze" is the manager's decision (D4 below).
+- The planned freeze record ("freeze MCM API 1.0 once the first version of the repositories and the database is done") is still open at 2026-12-21. The tag was cut ahead of it; what remains is the record in the repository and its follow-ups (the spec chapters in this repository, the distribution chapter, the post-1.0 checks). Whether the tag already counts as "the freeze" is a maintainer decision (D4 below).
 - `abi/` was regenerated at 1.73 (`827156d3a`: layout dump and enums); nothing in `abi/` changed at 1.74-1.77 (no layout change since the tag; the check is `abi_diff.py` against the tag).
 
 ## G.1 Frozen as 1.0
@@ -43,21 +43,21 @@ State at API 1.77 (reference core `mcm-tortoise-vmangos-core`, `main` at `14de21
 
 | # | question (2026-12-15) | answer at 1.77 | status |
 |---|---|---|---|
-| 1 | Unify the vmangos load line with the TWoW form | The reference core prints `Loaded dynamic module <name> from <path>.` and, since the gate reads the file, an extra `MCM module <name>: version <v>, API <maj>.<min>.`; refusals carry the gate code. The proposed `Loaded dynamic module <name> (API ...)` form was never built | **for the manager** (D1 below) |
+| 1 | Unify the vmangos load line with the TWoW form | The reference core prints `Loaded dynamic module <name> from <path>.` and, since the gate reads the file, an extra `MCM module <name>: version <v>, API <maj>.<min>.`; refusals carry the gate code. The proposed `Loaded dynamic module <name> (API ...)` form was never built | **for the maintainers** (D1 below) |
 | 2 | `MCM_API_MINOR` steps; 37 TWoW lab exports need a bump | Answered by the code: one minor per additive change, 1 to 77 (65 was never a header value on `main`, CHANGES.md); the lab seams of the reference core are exported (`McmLab*`, 12 entries in `mcm_exports.def`). The 37 TWoW lab exports are a TWoW adapter matter, bumped when TWoW moves to this contract | **closed** |
 | 3 | Gate check 2 versus the ServerTrace seam calls in `src/game/Mcm` | Moot: the gate is a pure function over file bytes (no module code, no seam); since API 1.66 the reference core has the ServerTrace seam (E.6); `McmSeams.h` stays empty and `.trace mark` is implemented by `mod-lab` | **closed** |
 | 4 | Id base 1000 for commands and conditions: no collision with TWoW custom ids | TWoW's own command ids end at 199 (`SCRIPT_COMMAND_MAX` = 200, `mcm-core-dev`) and its condition ids at 118, so the base holds; ids of another numbering go through the row translators and `McmOverrideScriptCommand`. One collision found: `SCRIPT_COMMAND_DISABLED = 9999` in both cores | **closed**, with D4 |
-| 5 | Static-mode boot and Linux build not proven | Unchanged: the lab is Windows-only; the ELF reader is untested | **for the manager** (D2) |
-| 6 | Publication: nothing shown before the director says send | Unchanged; this repository is on our GitLab only | **for the manager** (D3) |
+| 5 | Static-mode boot and Linux build not proven | Unchanged: the lab is Windows-only; the ELF reader is untested | **for the maintainers** (D2) |
+| 6 | Publication: nothing shown before the maintainers decide | Decided: see D3 | **for the maintainers** (D3) |
 
-## G.4 Decisions for the manager (each with a recommended default)
+## G.4 Decisions for the maintainers (each with a recommended default)
 
 | id | decision | recommended default |
 |---|---|---|
 | D1 | Load line form | Keep the reference lines of A.6 as normative; the TWoW adapter adopts them when it moves to the contract (the acceptance checks already read them) |
 | D2 | Platforms of 1.0 | Declare 1.0 for Windows / MSVC x64 / dynamic CRT only; Linux and static mode marked "unverified" until a run exists |
-| D3 | Publication | GitLab only, nothing public, until the director says send |
-| D4 | Freeze point | **Done in part**: the tag `mcm-api-1.0` was cut on the core at API 1.73 (2026-12-19), not at 1.62 as proposed; `abi_diff.py` uses it as baseline. Open: whether this counts as the freeze for MCM-1328 (the ticket is still To do) |
+| D3 | Publication | The repository is published together with the core `mcm-tortoise-vmangos-core` and the database `mcm-tortoise-vmangos-db` |
+| D4 | Freeze point | **Done in part**: the tag `mcm-api-1.0` was cut on the core at API 1.73 (2026-12-19), not at 1.62 as proposed; `abi_diff.py` uses it as baseline. Open: whether this counts as the freeze record (the record is still open) |
 | M2 | Appended virtuals of 59/60 | Accept as a recorded exception (all modules are built in-tree with the core); from now on a new callback is an `OnMcmHook` id, never a virtual |
 | M3 | `const` args with out fields | Keep the signature (changing it is major); make the `const_cast` normative in D.2 |
 | M4 | Offline gate | **Done**: `abi_diff.py` / `api_check_nm.py` read `src/mangosd/mcm_exports.def`; `abi/` re-dumped at 1.73 with `McmHookId` in `abi/enums.txt`; the tag exists |

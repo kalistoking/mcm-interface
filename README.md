@@ -15,7 +15,7 @@ The module contract (MCM) between a game core and its C++ modules: how a module 
 | `spec/D-hooks.md` | `OnMcmHook`, guarded hooks, the hook table 1..61, script families, capabilities, registries, module store |
 | `spec/E-lab-seams-and-acceptance.md` | the lab seams (`McmLab.h`, `McmSeams.h`), acceptance checks |
 | `spec/F-distribution.md` | what is shipped and how a module is built |
-| `spec/G-stability.md` | freeze state, frozen as 1.0, still moving, the six open decisions of the 2026-12-15 spec, decisions for the manager |
+| `spec/G-stability.md` | freeze state, frozen as 1.0, still moving, the six open decisions of the 2026-12-15 spec, decisions for the maintainers |
 | `adapters/vmangos.md` | the vmangos 1.12 core (reference) |
 | `adapters/twow.md` | the TWoW (Tortoise) core |
 | `adapters/trinitycore.md` | TrinityCore (stub, later) |
@@ -28,4 +28,4 @@ MUST / SHOULD / MAY as in RFC 2119. "Core" is the host executable and its librar
 
 ## Inputs this replaces
 
-`MCM-1288-SPEC.md` (chapters A-F, 2026-12-15, written against a 17-patch series, API ~1.8), `MCM-1288-SPEC-AB.md`, `MCM-1288-SPEC-CDE.md`, `MCM-1289-DISTRIBUTION.md`, `MC4-ABI-VERSIONING-ANALYSIS.md`, `MCM-REQUIREMENTS.md`. They stay where they are as history.
+The earlier drafts (a spec in chapters A-F of 2026-12-15, written against a 17-patch series at API ~1.8, its two chapter-group files, a distribution note, an ABI versioning analysis and a requirements list) are not part of this repository; they stay with their authors as history.

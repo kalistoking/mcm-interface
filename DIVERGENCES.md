@@ -2,7 +2,7 @@
 
 The code of the reference core at 1.77 (`mcm-tortoise-vmangos-core` `main`, `14de21df7`, 2026-12-21) wins in every row; every row was checked against it again for this version. `spec/` follows the code.
 
-## 1. The 2026-12-15 spec (`MCM-1288-SPEC.md`, API ~1.8) against the code
+## 1. The 2026-12-15 spec (the draft spec, API ~1.8) against the code
 
 | # | old text | code at 1.77 |
 |---|---|---|
