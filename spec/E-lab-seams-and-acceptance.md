@@ -28,9 +28,9 @@ Offline (run in the change that needs them):
 | Map member hook | `python tools/mcm/map_hook_layout_check.py <base> <core> <rsp>` | exit 0 (identical layout in three configurations) |
 | ELF imports (Linux only) | `python tools/mcm/api_check_nm.py <def> <mangosd> <module.so>...` | exit 0 |
 
-Boot (Windows lab; card names a-d of the 2026-12-15 spec kept):
+Boot (Windows test setup; check names a-d of the 2026-12-15 draft kept):
 
-| card | what | passes when (log) |
+| check | what | passes when (log) |
 |---|---|---|
 | a | wrong-ABI module refused, no code run | `MCM module <name>: refused before loading (nothing of it ran): <code>: ...`; no line of the module itself |
 | b | ABI line and one load line per module | `MCM ABI ... api=1.77 family=vmangos-1.12 strict=<hex> tool=<tag>`; `Loaded dynamic module <name> from <path>.` per accepted module |
