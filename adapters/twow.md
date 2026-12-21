@@ -1,6 +1,6 @@
 # Adapter: TWoW (Tortoise core)
 
-The second implementation of the module layer. It is **not at the 1.79 contract (nor at 1.62)**: what it carries is the earlier contract of the 2026-12-15 spec (loader with PE pre-load check, `module_api.def`, `MCM_CORE_FAMILY "tw-1.12"`). Read against branch `mcm-core-dev` (head `f6eff8e11`) and the lab branch `mcm-lab-seams` (head `7e27ec21e`); nothing here was rebuilt for this document. The revision of 2026-12-21 did not re-read these two branches (no TWoW checkout was at hand); the heads above and the TWoW column are as of the 1.62 text.
+The second implementation of the module layer. It is **not at the 1.79 contract (nor at 1.62)**: what it carries is the earlier contract of the 2026-12-15 spec (loader with PE pre-load check, `module_api.def`, `MCM_CORE_FAMILY "tw-1.12"`). The Tortoise core is a historical reference here: no branch of it is named, and nothing in it was rebuilt for this document. The revision of 2026-12-21 did not re-read the Tortoise core (no TWoW checkout was at hand); the TWoW column is as of the 1.62 text.
 
 | item | TWoW | reference (vmangos, 1.79) |
 |---|---|---|
