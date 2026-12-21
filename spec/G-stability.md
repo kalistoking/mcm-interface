@@ -64,3 +64,22 @@ State at API 1.79 (reference core `mcm-tortoise-vmangos-core`, `main` at `9c40aa
 | M5 | Game-specific names in the core surface | Keep (renaming is major); id 14 and `hardcore_status` stay reserved, documented as such |
 | M6 | Command id 9999 | **Done** (`00ce8af46`, 2026-12-17): `McmRegisterScriptCommand` refuses 9999 with a log line; reserved |
 | M7 | `mod-lab.Enable` | **Done**: `mod-lab.cpp` reads it (0 = registers nothing; log line `disabled by mod-lab.Enable`) |
+
+## G.5 Proposed freeze after 1.79 (PROPOSAL for the maintainers; not decided, no tag exists)
+
+Nothing in this section is in force. It is written so that the maintainers can accept, change or drop each item; the reference core carries no tag for it.
+
+**Tag name.** Keep `mcm-api-1.0` where it is (annotated, `ac3682aa7`, API 1.73); it is never moved. Cut a second annotated tag **`mcm-api-1.79`** on the core commit the maintainers pick (the candidate is `9c40aa944`, or a later `main` commit that changes nothing in the lists below). The rule: a tag `mcm-api-1.<N>` after the first one names the API minor `<N>` it sits at, the number printed in the `MCM ABI ... api=1.<N>` line; `mcm-api-1.0` is the one irregular name (it is the contract release 1.0, which sits at minor 73) and G.0 keeps saying so. Alternative if one name per contract release is preferred: `mcm-api-1.1` with a line in G.0 giving its minor (79); the cost is that `1.1` reads as "minor 1" next to the ABI line.
+
+**Version policy.** Major stays 1. A minor is one additive change (new `OnMcmHook` id, new export entries, new capability, new registry), as since minor 1. A change to anything in "Frozen" below is a major change (every module rebuilt, `MCM_API_MAJOR` 2). `abi_diff.py` keeps the default baseline `mcm-api-1.0` (the contract as released); a check against the newest tag is the same tool with the tag as second argument (`abi_diff.py <root> mcm-api-1.79`, the argument exists in the code, nothing to build). `abi/pre-freeze-corrections.txt` stays refused.
+
+**Frozen after 1.79** = G.1 items 1-15 as they stand, with these updates:
+- item 8: hook ids 1..**62**, id 62 with `McmHookBotRepopEntrance` (field order and offsets: `player`, `map_id`, `x`, `y`, `z`, `managed`, `trigger_id`), its rule (`managed = 1` revives just inside the entrance; `trigger_id` taken only for a registered entrance into the map) and the dungeon-only, `McmWantHook(62)`-only firing condition;
+- item 12: the 7701 export entries of 1.79 (append-only from here);
+- item 6: unchanged (13 + 41 + 12 + 6 enumerators, the 43 family classes' virtuals); the contract that the LFG role check calls `IsManagedBot` / `GetBotRoles` and that a non-zero mask replaces the class and talent roles (zero = class roles) is added to the frozen behaviour of those two virtuals.
+
+**Still moving after 1.79** = G.2 items 2-12 as they stand (M2 exception for the appended virtuals of 59, 60, 72, 73; the `const_cast` of M3; hook ids outside the fingerprint; must-understand flags; exact-build mode; Linux/ELF and static mode; the thread rule; game-specific names, M5; enum end markers; runtime swap limits; the TWoW adapter), and item 1 with the range moved up: hook ids 63+, new export entries, capabilities, registries. Also moving: the lab commands (`.lab bot ...` is a lab aid, not part of the contract) and the exact behaviour details of the core's use of hook 62 and of the role mask that the text does not state.
+
+**A module built at 1.73 on a 1.79 core.** By the rules of F.3 and the gate (B.6, G.1 item 2) it loads without a rebuild when the core family, the toolchain tag and the strict fingerprint are equal: `api_minor_built` below the core minor is accepted. Minors 74-79 changed no strict class layout, no script family and no hook-family enumerator (the `.inc` files are unchanged in the diff `14de21df7..9c40aa944`), so the fingerprint inputs are the same; the fingerprint value itself was not recomputed for this text and no 1.73 module was loaded on a 1.79 core. A module that wants hook 62 or the LFG role mask must set `api_minor_required` to 78 or 79 (D.5) and be built against the 1.79 headers. A module built before 1.74 cannot be unloaded at run time (G.2 item 11). In the reference core every module is built in-tree with the core, so in practice all are rebuilt together.
+
+**For the maintainers to decide with this proposal:** the tag name (above), the commit it sits on, whether a tag also becomes "the freeze record" of D4, and the platform scope of D2 (the tag would say nothing about Linux or static mode).
