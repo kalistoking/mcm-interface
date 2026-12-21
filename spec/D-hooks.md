@@ -1,7 +1,7 @@
 # D. Hooks, capabilities, registries, module data
 
 ## D.1 Two kinds of hooks
-1. **Script hook families**: the virtuals of the script classes a module derives from (`WorldScript`, `PlayerScript`, `UnitScript`, ...). Their enumerators are generated from `src/game/Mcm/WorldHooks.inc` (13), `PlayerHooks.inc` (39), `UnitHooks.inc` (12), `ServerHooks.inc` (6); a script object names the hooks it uses when it registers (e.g. `WorldScript("x", { WORLDHOOK_ON_STARTUP })`). Order and names are ABI: they are in the strict fingerprint (B.3). Adding a virtual to one of these classes is a major change.
+1. **Script hook families**: the virtuals of the script classes a module derives from (`WorldScript`, `PlayerScript`, `UnitScript`, ...). Their enumerators are generated from `src/game/Mcm/WorldHooks.inc` (13), `PlayerHooks.inc` (41: `PLAYERHOOK_IS_MANAGED_BOT` and `PLAYERHOOK_GET_BOT_ROLES` were appended at 1.67), `UnitHooks.inc` (12), `ServerHooks.inc` (6); a script object names the hooks it uses when it registers (e.g. `WorldScript("x", { WORLDHOOK_ON_STARTUP })`). Order and names are ABI: they are in the strict fingerprint (B.3). Adding a virtual to one of these classes is a major change.
 2. **Extension hook** `OnMcmHook`: one virtual on `ScriptObject`, one id space, size-prefixed argument structs. Every new hook since 1.0 is an id here, never a new virtual.
 
 ## D.2 The extension hook contract (`src/game/Mcm/McmHooks.h`)
@@ -19,7 +19,7 @@
 - **Veto hooks**: a `result` / `veto` / `skip` / `no_*` field != 0 stops what the core was about to do. For the veto hooks from id 17 on, the module has told the client what it needs to know; the core sends nothing more (header rule above id 17).
 - Hooks 1-15 are unguarded: sent to every world script whenever the event happens.
 
-## D.3 Hook table 1..60
+## D.3 Hook table 1..61
 Fields list the struct members after `size, id`. "in/out" = the core fills the field and uses what the module leaves there.
 
 | id | name | struct | fields | stage / veto semantics | fired |
@@ -84,14 +84,17 @@ Fields list the struct members after `size, id`. "in/out" = the core fills the f
 | 58 | `MCM_HOOK_CHAR_ENUM_FLAGS` | `McmHookCharEnumFlags` | `guid_low`, `flags` in/out | `CHARACTER_FLAG_*` bits to send | character list, per entry |
 | 59 | `MCM_HOOK_UNIT_ATTACK_OUTCOME` | `McmHookUnitAttackOutcome` | `unit`, `target`, `proc_extra`, `is_victim`, `att_type`, `spell_id` | notification | `Unit::ProcSkillsAndReactives`: crit, parry, dodge or block, after the core's reactive states |
 | 60 | `MCM_HOOK_BG_PREMATURE_WINNER` | `McmHookBgPrematureWinner` | `battleground`, `bg_type_id`, `winner` in/out | `winner` = a `Team`, 0 = none | `BattleGround::Update`, premature finish timer ran out |
+| 61 | `MCM_HOOK_LAB_ENCOUNTER` | `McmHookLabEncounter` | `map`, `gm`, `type` (instance data slot), `phase`, `offered` out | phase 0 = is the encounter offered (`offered` = 1 when the instance data lets the lab mark the slot DONE), phase 1 = the slot was set DONE, run what the real fight leaves behind | module to module: `.lab instance done <slot>` of `mod-lab` asks every `WorldScript`; the core never fires it |
 
 Pointer fields are `void*` / `void const*` of the type named in the header comment (`Player*`, `Unit*`, `Creature const*`, `SpellEntry const*`, ...). `McmHookCall.h` gives two typed helpers to the core: `McmAuctionMailSkipped` (21) and `McmLfgMatchKey` (22).
 
-## D.4 Appended script virtuals (minors 59, 60)
+## D.4 Appended script virtuals (minors 59, 60, 72, 73)
 Three virtuals were appended, with empty defaults, to classes a module derives from: `AuraScript::OnCharmStateChanged(aura, caster, target, apply)` (59), `SpellScript::OnSuccessfulSpecificDispel(spell, effIdx, removedAura, removedAuraCasterGuid, dispelCount)` (59), `SpellScript::OnSummonBeforeAdd(spell, summon, summonIndex)` (60). A module built before that minor MUST be rebuilt before it derives from these classes. This is an exception to D.1 (see `DIVERGENCES.md` and G, decision M2).
 
+Two more came before the freeze tag as baseline corrections (all modules were rebuilt with the core): `CreatureAI::OnAddToWorld()` and `CreatureAI::CanCastSpell(target, spell, isTriggered, canIgnoreLOS)` (72; `Unit::AddToWorld` calls the first) and `ZoneScript::OnCreatureKilled(creature, killer)` (73; its default calls `OnCreatureDeath`). Since the tag `mcm-api-1.0` (API 1.73) no virtual has been appended: minors 74-77 add exports, a capability and core behaviour only.
+
 ## D.5 Capabilities (`src/game/Mcm/McmCapabilities.inc`)
-A module lists what it needs in `required_caps` (gate row 13). The reference core offers 15: `hook.abi-line`, `hook.mcm-reserved-block`, `hook.script-command-override`, `hook.world-started`, `hook.spell-hit-unit`, `hook.player-explore-area`, `hook.object-scale`, `hook.waypoint-move-options`, `hook.player-gossip-hello`, `hook.player-equip-item`, `ext.visibility-distance`, `ext.visibility-filter`, `ext.spell-target-filter`, `ext.spell-damage`, `ext.visible-item-entry`. Hooks 11-60 have no capability name: a module that needs one sets `api_minor_required` to the minor that added it. Removing a capability is a major change.
+A module lists what it needs in `required_caps` (gate row 13). The reference core offers 16: `hook.abi-line`, `hook.mcm-reserved-block`, `hook.script-command-override`, `hook.world-started`, `hook.spell-hit-unit`, `hook.player-explore-area`, `hook.object-scale`, `hook.waypoint-move-options`, `hook.player-gossip-hello`, `hook.player-equip-item`, `ext.visibility-distance`, `ext.visibility-filter`, `ext.spell-target-filter`, `ext.spell-damage`, `ext.visible-item-entry`, `ext.module-swap` (since 1.74). Hooks 11-61 have no capability name: a module that needs one sets `api_minor_required` to the minor that added it. Removing a capability is a major change.
 
 ## D.6 Registries and extension points (`src/game/Mcm/McmExtensions.h`)
 All registrations happen at start-up (single thread). The first registration of an id stands; a second is refused. Everything is sealed after `MCM_HOOK_WORLD_STARTED` (A.4); later calls are refused with a log line. Lookups after the seal are read-only.

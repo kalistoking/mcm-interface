@@ -2,8 +2,8 @@
 
 The module contract (MCM) between a game core and its C++ modules: how a module is identified, refused or loaded, what it may bind to, which hooks and registries it gets, and what is frozen. Core-neutral; no module is described here.
 
-**Version described: MCM API 1.62** (`MCM_API_MAJOR 1`, `MCM_API_MINOR 62`, core family `vmangos-1.12`).
-**Reference implementation:** the core repository `mcm-tortoise-vmangos-core`, branch `main`, commit `3bceeea68` (2026-12-17). Source of truth, in this order: the code (`src/game/Mcm/*.h`, `src/mangosd/DynamicModules.cpp`, `modules/ModulesLoader.cpp.in.cmake`, `modules/CMakeLists.txt`, `tools/mcm/`, `abi/`), then the core's `MCM-ADAPTER.md`. Where this text and the code disagree, the code wins; known disagreements are in `DIVERGENCES.md`.
+**Version described: MCM API 1.77** (`MCM_API_MAJOR 1`, `MCM_API_MINOR 77`, core family `vmangos-1.12`). The contract was frozen as 1.0 by the tag `mcm-api-1.0` on the core (API 1.73, 2026-12-19); minors 74-77 are additive (`CHANGES.md`). Freeze state: `spec/G-stability.md` G.0.
+**Reference implementation:** the core repository `mcm-tortoise-vmangos-core`, branch `main`, commit `14de21df7` (2026-12-21). Source of truth, in this order: the code (`src/game/Mcm/*.h`, `src/mangosd/DynamicModules.cpp`, `modules/ModulesLoader.cpp.in.cmake`, `modules/CMakeLists.txt`, `tools/mcm/`, `abi/`), then the core's `MCM-ADAPTER.md`. Where this text and the code disagree, the code wins; known disagreements are in `DIVERGENCES.md`.
 
 ## Documents
 
@@ -12,14 +12,15 @@ The module contract (MCM) between a game core and its C++ modules: how a module 
 | `spec/A-module-contract.md` | what a module is, entry points, search path, order of events, log lines, unload |
 | `spec/B-abi-gate.md` | `McmModuleInfo`, fingerprints, toolchain tag, the gate's decision table, version rule, limits |
 | `spec/C-exports.md` | the host export list (`mcm_exports.def`), append-only rule, `gen_exports.py`, data symbols |
-| `spec/D-hooks.md` | `OnMcmHook`, guarded hooks, the hook table 1..60, script families, capabilities, registries, module store |
+| `spec/D-hooks.md` | `OnMcmHook`, guarded hooks, the hook table 1..61, script families, capabilities, registries, module store |
 | `spec/E-lab-seams-and-acceptance.md` | the lab seams (`McmLab.h`, `McmSeams.h`), acceptance checks |
 | `spec/F-distribution.md` | what is shipped and how a module is built |
-| `spec/G-stability.md` | frozen as 1.0, still moving, the six open decisions of the 2026-12-15 spec, decisions for the manager |
+| `spec/G-stability.md` | freeze state, frozen as 1.0, still moving, the six open decisions of the 2026-12-15 spec, decisions for the manager |
 | `adapters/vmangos.md` | the vmangos 1.12 core (reference) |
 | `adapters/twow.md` | the TWoW (Tortoise) core |
 | `adapters/trinitycore.md` | TrinityCore (stub, later) |
-| `DIVERGENCES.md` | the 2026-12-15 spec (API ~1.8) and the core's own documents against the code at 1.62 |
+| `DIVERGENCES.md` | the 2026-12-15 spec (API ~1.8) and the core's own documents against the code at 1.77 |
+| `CHANGES.md` | what each minor from 63 to 77 changed |
 
 ## Conventions
 

@@ -1,0 +1,25 @@
+# Changes by minor, 63 to 77
+
+Each line was read from the commit that introduced the minor in the core (`mcm-tortoise-vmangos-core`, `main`). Minors 48-62 are in the core's `MCM-ADAPTER.md`. "Pre-freeze" = a baseline correction allowed until the tag `mcm-api-1.0` (a minor bump with a regenerated `abi/` and all modules rebuilt with the core). The header value of `MCM_API_MINOR` went 64 -> 66 on `main` (a side branch counted 65 for the same series); every other value from 63 to 77 was a header value.
+
+| minor | date | commit | change |
+|---|---|---|---|
+| 63 | 2026-12-17 | `f57dbe477` | private and protected static data members are exported as `DATA` (21 entries gained `DATA`; none added or removed); `gen_exports.py --check` fails on a variable without `DATA` |
+| 64 | 2026-12-18 | `87540c992` | `Player::SetFlying` exported |
+| 65 | 2026-12-18 | `33ea41c1e` | exports for the classes the TortoiseBots module uses (`MovementInfo`, `Channel`, `ChannelMgr`, `ItemPrototype`, `PlayerCacheData`, `HeadlessSessionMgr`) and new core members; landed with the header at 66 |
+| 66 | 2026-12-18 | `1e5d3c401`, `b73a82a7c` | the server trace seam (`ServerTrace::ITraceSink`, `On/Sink/SetSink`, test gate, map tag, per-thread log tag): a new interface, no appended virtual; export list delta (7298 entries, 0 gone); padding-fill members of a strict class count as minor (`26907835a`) |
+| 67 | 2026-12-18 | `2d9e49354`, `6ae2e9db3`, `df666fba6` | exports for the members, functions and variables TortoiseBots calls (213 literal entries, then 41 more); core API for the bot module: battleground queue snapshot, `PLAYERHOOK_IS_MANAGED_BOT` and `PLAYERHOOK_GET_BOT_ROLES` (PlayerHook 39 -> 41 enumerators), area trigger requirements; enum baseline for 1.67 |
+| 68 | 2026-12-18 | `302b4b20c` | hook id **61** `MCM_HOOK_LAB_ENCOUNTER` (module to module, `.lab instance done <slot>`); with it the merge of `.npc near/add/delete`, `.summon`, `.cooldown`, `.modify speed`, `.wareffort`, `.gobject set`, shop commands (module and rows side) |
+| 69 | 2026-12-18 | `5e0e8fa06` | pre-freeze: 14 engine and DBC structs join the strict list (`AreaTriggerEntry`, `MapEntry`, `FactionEntry`, `CreatureEventAI`, `CreatureEventAI_Event`, `CreatureEventAIHolder`, `EventMap`, `WorldPacket`, `CreatureGroup`, `HostileReference`, `MovementInfo`, `AbilityTimer`, `ScriptedEvent`, `PlayerCacheData`): strict 17 -> 31; loose list unchanged (8) |
+| 70 | 2026-12-18 | `33a5a1a37` | pre-freeze: `CreatureEventAI`, its event and holder structs grew (32-bit `event_flags`, spaced queues); layout dump regenerated |
+| 71 | 2026-12-18 | `5f7198fa2` | pre-freeze: the EventAI layout of the reference core (`sizeof(CreatureEventAI_Event)` asserted at 72) |
+| 72 | 2026-12-18 | `035363176` | pre-freeze: `CreatureAI` gains the virtuals `OnAddToWorld` and `CanCastSpell`; `Unit::AddToWorld` calls the first; `Unit::AttackerStateUpdate` keeps its export, the extra-attack variant is `AttackerStateUpdateEx` (exports regenerated, 17 new) |
+| 73 | 2026-12-18 | `f478f2e70`, `827156d3a` | pre-freeze: `ZoneScript::OnCreatureKilled` virtual; exports regenerated (19 new), layout dump and enums regenerated. **The tag `mcm-api-1.0` is cut on 2026-12-19 at this API (`ac3682aa7`)** |
+| 74 | 2026-12-19 | `cfec95a94`, `b32f0774c` | runtime module swap: console `module load`, `module unload`, `ai reinit`; a module library is opened from a copy; capability `ext.module-swap`; MCM-1438 symbols exported |
+| 75 | 2026-12-19 | `3113bb6dd` | runtime extensions are unregistered on module unload: `McmWantHook` owners per hook id, single-slot lookups and filters with previous-value restore, area trigger hooks, per-owner script commands. Later review fixes: a module built before 1.74 is refused at unload up front, a rejected runtime load is rolled back (`0ec6385ce`, `edfc5ced7`, `46d7060e1`) |
+| 76 | 2026-12-19 | `228294ed8` | lab knobs scoped to a map instance, opt-in with a trailing `here` (`.debug timescale`, `.lab roll`, `.lab pick`, `.lab castfail`): `McmLabScaleFor` / `SetScaleFor` / `ClearScaleFor` / `InstanceScales` / `ScaledIn`, `McmLabInstanceKey`, `McmLabRollScope`, pick hook v2 with the picking creature, instance-gone hook from `Map::~Map`; the global value and behaviour are as before |
+| 77 | 2026-12-20 | `5759bc3b1`, `087ca3618`, `226468524` | `CharacterCreation::CreateCharacter` (synchronous character creation extracted from the create-character handler) and the transient-session `WorldSession` constructor exported; `GameEventMgr` `EnableEvent` overload and `AddHardcodedEvent`, `WorldObject` script data, `World` content phase (the merge of `hydrogen/exports-draft`) |
+
+Counts at 1.77: hook ids 1..61 (id 14 reserved), 72 script hook enumerators (13 + 41 + 12 + 6), 31 strict classes, 43 script families, 16 capabilities, 13 gate refusal codes, 7700 exports (131 `DATA`).
+
+Not part of any minor but new in `tools/mcm/` since 1.62: `abi_vtable_check.py`, `enum_compare.py`, `module_drift.py` (all 2026-12-18), and `abi_diff.py` reads the tag and refuses `abi/pre-freeze-corrections.txt` after it.

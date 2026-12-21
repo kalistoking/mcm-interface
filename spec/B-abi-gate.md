@@ -29,10 +29,10 @@ Section names: `.mcminfo` (PE, 8 characters, the longest a PE section name can b
 
 ## B.3 Fingerprints (`src/game/Mcm/abi_layout.h`, constexpr, header-only)
 FNV-1a 64, computed by each side from the headers it was compiled with. `McmAbiStrict()` mixes, in this order:
-1. `sizeof` of the strict list: `ObjectGuid, Object, WorldObject, Unit, ZoneScript, InstanceData, ScriptedInstance, CreatureAI, ScriptedAI, GameObjectAI, SpellScript, AuraScript, Script, ScriptInfo, ChatHandler, SpellEntry, CreatureInfo` (17 classes);
+1. `sizeof` of the strict list: `ObjectGuid, Object, WorldObject, Unit, ZoneScript, InstanceData, ScriptedInstance, CreatureAI, ScriptedAI, GameObjectAI, SpellScript, AuraScript, Script, ScriptInfo, ChatHandler, SpellEntry, CreatureInfo`, then `AreaTriggerEntry, MapEntry, FactionEntry, CreatureEventAI, CreatureEventAI_Event, CreatureEventAIHolder, EventMap, WorldPacket, CreatureGroup, HostileReference, MovementInfo, AbilityTimer, ScriptedEvent, PlayerCacheData` (31 classes; the first 17 are the list of 1.62, the other 14 came with the baseline corrections of minors 69-71, see CHANGES.md);
 2. the offset of the reserved block in `WorldObject` and in `Unit`;
 3. `McmHookEnumHash()`: name and value of every enumerator of the four script hook families (`WorldHook`, `PlayerHook`, `UnitHook`, `ServerHook`, generated from `src/game/Mcm/*Hooks.inc`) and each family's end value;
-4. name and `sizeof` of the 45 script families a module derives from (`ScriptObject`, `WorldScript`, `PlayerScript`, ... `TicketScript`; `MCM_SCRIPT_FAMILY_LIST`);
+4. name and `sizeof` of the 43 script families a module derives from (`ScriptObject`, `WorldScript`, `PlayerScript`, ... `TicketScript`; `MCM_SCRIPT_FAMILY_LIST`; earlier versions of this text said 45, the list has 43);
 5. `MCM_API_MAJOR`.
 
 A mismatch refuses. The lists and their order are part of the contract.
