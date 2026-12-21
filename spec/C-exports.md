@@ -4,7 +4,7 @@
 Every core symbol a module imports MUST be exported by the host executable. A module that imports a symbol the host does not export is refused before any of its code runs (A.5). The interface does not name the symbols: each core derives its list from reviewed inputs and checks it against the modules it builds.
 
 ## C.2 The export list (Windows, reference implementation)
-`src/mangosd/mcm_exports.def` is linked into `mangosd.exe`; `WINDOWS_EXPORT_ALL_SYMBOLS` is not used. 7700 entries at 1.77 (131 of them `DATA`; 7148 lines at 1.62) (Windows limit 65,535). It is generated, never edited by hand, from two reviewed files:
+`src/mangosd/mcm_exports.def` is linked into `mangosd.exe`; `WINDOWS_EXPORT_ALL_SYMBOLS` is not used. 7701 entries at 1.79 (131 of them `DATA`; 7700 at 1.77, 7148 lines at 1.62) (Windows limit 65,535). It is generated, never edited by hand, from two reviewed files:
 
 | file | a line means |
 |---|---|

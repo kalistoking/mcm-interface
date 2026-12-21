@@ -1,8 +1,8 @@
 # Adapter: TWoW (Tortoise core)
 
-The second implementation of the module layer. It is **not at the 1.77 contract (nor at 1.62)**: what it carries is the earlier contract of the 2026-12-15 spec (loader with PE pre-load check, `module_api.def`, `MCM_CORE_FAMILY "tw-1.12"`). Read against branch `mcm-core-dev` (head `f6eff8e11`) and the lab branch `mcm-lab-seams` (head `7e27ec21e`); nothing here was rebuilt for this document. The revision of 2026-12-21 did not re-read these two branches (no TWoW checkout was at hand); the heads above and the TWoW column are as of the 1.62 text.
+The second implementation of the module layer. It is **not at the 1.79 contract (nor at 1.62)**: what it carries is the earlier contract of the 2026-12-15 spec (loader with PE pre-load check, `module_api.def`, `MCM_CORE_FAMILY "tw-1.12"`). Read against branch `mcm-core-dev` (head `f6eff8e11`) and the lab branch `mcm-lab-seams` (head `7e27ec21e`); nothing here was rebuilt for this document. The revision of 2026-12-21 did not re-read these two branches (no TWoW checkout was at hand); the heads above and the TWoW column are as of the 1.62 text.
 
-| item | TWoW | reference (vmangos, 1.77) |
+| item | TWoW | reference (vmangos, 1.79) |
 |---|---|---|
 | core family | `tw-1.12` | `vmangos-1.12` |
 | module list | run-time directory scan | build time |
@@ -16,4 +16,4 @@ The second implementation of the module layer. It is **not at the 1.77 contract 
 | lab commands | `mod-lab` with `.debug clock`, `.debug timescale`, `.lab roll|pick|instance|victor|castfail|selector|loot|walk`, `.trace mark|on|off|status|state|scene|clear|at` | `mod-lab` with `.debug clock`, `.debug timescale`, `.lab roll|pick`, `.trace mark|status` |
 | TWoW-only rules | aura shapeshift exit/lock, aura transform display, outdoor mount in instances: adapter text, not interface | n/a |
 
-To reach 1.77 the TWoW core needs, in this order: the file-read gate and `McmModuleInfo` format 1 (B.2, B.6), the strict recipe of B.3 with its own class list where names differ, `OnMcmHook` + `McmWantHook` with ids 1..61 (an id the core cannot fire stays unfired; the module sees no call), the registries of D.6 it lacks, the append-only export generation (C.3), and the log lines of A.6. Until then a TWoW module and a vmangos module are not interchangeable, and the gate refuses across families anyway (`core_family`).
+To reach 1.79 the TWoW core needs, in this order: the file-read gate and `McmModuleInfo` format 1 (B.2, B.6), the strict recipe of B.3 with its own class list where names differ, `OnMcmHook` + `McmWantHook` with ids 1..62 (an id the core cannot fire stays unfired; the module sees no call), the registries of D.6 it lacks, the append-only export generation (C.3), and the log lines of A.6. Until then a TWoW module and a vmangos module are not interchangeable, and the gate refuses across families anyway (`core_family`).

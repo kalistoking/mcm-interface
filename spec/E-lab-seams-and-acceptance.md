@@ -33,7 +33,7 @@ Boot (Windows test setup; check names a-d of the 2026-12-15 draft kept):
 | check | what | passes when (log) |
 |---|---|---|
 | a | wrong-ABI module refused, no code run | `MCM module <name>: refused before loading (nothing of it ran): <code>: ...`; no line of the module itself |
-| b | ABI line and one load line per module | `MCM ABI ... api=1.77 family=vmangos-1.12 strict=<hex> tool=<tag>`; `Loaded dynamic module <name> from <path>.` per accepted module |
+| b | ABI line and one load line per module | `MCM ABI ... api=1.79 family=vmangos-1.12 strict=<hex> tool=<tag>`; `Loaded dynamic module <name> from <path>.` per accepted module |
 | c | module's own line | the line the module logs from its `OnStartup` |
 | d | world starts and accepts a login | `MCM hook 1: <n> world scripts, <m> handled it`, then a login |
 | e | guarded hook reaches a module | the module's own line from inside `OnMcmHook` for an id it asked for with `McmWantHook` |
