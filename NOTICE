@@ -1,0 +1,15 @@
+NOTICE
+
+mcm-interface is the specification of the module contract (MCM) between a
+game core and its C++ modules. It contains documents only, no code.
+
+The reference implementation is mcm-tortoise-vmangos-core, a fork of
+vmangos/core (https://github.com/vmangos/core, GPL-2.0). The companion data
+project is mcm-tortoise-vmangos-db. The adapter notes name a second core
+family (TWoW, the Tortoise WoW server) only to record where its module layer
+differs; nothing of that project is included here.
+
+The documents are licensed under the GNU General Public License, version 2 or
+(at your option) any later version (see LICENSE), the same terms as the
+reference core. Struct, function and file names quoted from the core are the
+core's own and remain under its licence.

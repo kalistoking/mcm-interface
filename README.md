@@ -29,3 +29,7 @@ MUST / SHOULD / MAY as in RFC 2119. "Core" is the host executable and its librar
 ## Inputs this replaces
 
 The earlier drafts (a spec in chapters A-F of 2026-12-15, written against a 17-patch series at API ~1.8, its two chapter-group files, a distribution note, an ABI versioning analysis and a requirements list) are not part of this repository; they stay with their authors as history.
+
+## Licence and origin
+
+GPL-2.0-or-later, see `LICENSE` and `NOTICE`. This repository is documentation for `mcm-tortoise-vmangos-core` (a fork of vmangos/core) and its data companion `mcm-tortoise-vmangos-db`; it contains no code.
