@@ -16,7 +16,7 @@ The code of the reference core at 1.79 (`mcm-tortoise-vmangos-core` tag `mcm-api
 | 8 | B.2: `flags` bit `MCM_MODULE_MAP_LOCAL_STATE` | No bit defined; low byte informational, high byte must-understand (gate row 12) |
 | 9 | B.2: `abi_loose` field; B.3/B.6: loose mismatch logged | No `abi_loose` field, no loose value at run time; the ABI line has no `loose=` |
 | 10 | B.2: `required_caps` as NULL-terminated list of strings | `char[256]`, names each closed by `'\n'` |
-| 11 | B.3: strict = 17 sizes + 2 offsets + major | Also the hook-family enum hash and name+size of 43 script families (31 strict classes instead of 17 since the baseline corrections of minors 69-71) |
+| 11 | B.3: strict = 17 sizes + 2 offsets + major | Also the hook-family enum hash and name+size of 43 script families (34 strict classes instead of 17 since the baseline corrections of minors 69-71 and the loot structs of minor 80) |
 | 12 | B.5: tag without client build | Tag carries `-cb<SUPPORTED_CLIENT_BUILD>`; CRT part may be `-mdd` |
 | 13 | B.6: ten checks, ending with loose and entry-point comparison | Thirteen rows (B.6), including bad-magic, bad-format, malformed, flags; no loose row, no entry-point comparison |
 | 14 | B.8/A.6 "exact build mode not implemented"; header says `core_build` "read only when `Mcm.Module.ExactBuild = 1`" | Still not implemented; no code reads `Mcm.Module.ExactBuild` |
@@ -40,5 +40,5 @@ Open now:
 | # | document says | code says |
 |---|---|---|
 | 1 | `MCM-ADAPTER.md` "Fingerprints and tag" (strict): "sizeof of 31 classes ... sizeof of 45 script families" | `MCM_SCRIPT_FAMILY_LIST` has **43** entries (the same at 1.62; this repository said 45 until now) |
-| 2 | the `abi/` baseline rule "regenerate in every change that touches a reachable class" | holds, layout dump last regenerated at 1.73; 1.74-1.79 touched no reachable class layout, so only `abi/enums.txt` changed (at 1.78: hook id 62, `MCM_HOOK_COUNT` 62 -> 63) |
+| 2 | the `abi/` baseline rule "regenerate in every change that touches a reachable class" | holds, layout dump last regenerated at 1.80 (three loot classes added to the strict list); 1.74-1.79 touched no reachable class layout, so only `abi/enums.txt` changed (at 1.78: hook id 62, `MCM_HOOK_COUNT` 62 -> 63) |
 | 3 | the two documents of the TWoW core (adapters/twow.md) | not re-read against code for 1.79: no TWoW checkout was available for this revision |

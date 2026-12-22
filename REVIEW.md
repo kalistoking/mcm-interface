@@ -1,7 +1,7 @@
 # Review guide - MCM module interface
 
 ## What this is
-The specification of the stable interface between the MCM core and its modules (API 1.79, tag `mcm-api-1.79`): versioning rules, the adapter notes for VMaNGOS, divergences from other servers, and the stability checks.
+The specification of the stable interface between the MCM core and its modules (API 1.80, tag `mcm-api-1.80`): versioning rules, the adapter notes for VMaNGOS, divergences from other servers, and the stability checks.
 
 ## Install a clean server
 This repository is documentation and specification only; it installs nothing. To install a server use the core repository (`AGENTS.md`, then `REVIEW.md`) together with the database repository.

@@ -1,6 +1,6 @@
 # Adapter: vmangos 1.12 (reference implementation)
 
-Repository `mcm-tortoise-vmangos-core` (remote `upstream` = vmangos/core), branch `main`, at API 1.79 (tag `mcm-api-1.79`; first freeze tag `mcm-api-1.0` at API 1.73). Everything in `spec/` describes this core; this file lists only what is specific to it.
+Repository `mcm-tortoise-vmangos-core` (remote `upstream` = vmangos/core), branch `main`, at API 1.80 (tag `mcm-api-1.80`; first freeze tag `mcm-api-1.0` at API 1.73). Everything in `spec/` describes this core; this file lists only what is specific to it.
 
 | item | value |
 |---|---|
@@ -16,7 +16,7 @@ Repository `mcm-tortoise-vmangos-core` (remote `upstream` = vmangos/core), branc
 | battleground types for modules | type and queue ids 4..7 (`MAX_BUILTIN_BATTLEGROUND_TYPE_ID` = 4); 8 level brackets since minor 47 |
 | WorldSafeLocs | alias registries (minors 53, 55) for a data set that numbers `WorldSafeLocs.dbc` differently |
 
-Per-minor history: minors 63-79 in `CHANGES.md` of this repository; minors 48-62 in the core's `MCM-ADAPTER.md`; minors 1-47 in the core's history only.
+Per-minor history: minors 63-80 in `CHANGES.md` of this repository; minors 48-62 in the core's `MCM-ADAPTER.md`; minors 1-47 in the core's history only.
 
 Tools in `tools/mcm/` of the core: `gen_exports.py`, `abi_dump.py`, `abi_diff.py` (baseline = the tag), `api_check_nm.py`, `abi_vtable_check.py` (virtuals of the strict classes against the vtable slots), `enum_compare.py` (named enum values against a reference tree), `module_drift.py` (modules against the reference fork, with an allow-list), `closure.py`, `map_hook_layout_check.py`.
 
