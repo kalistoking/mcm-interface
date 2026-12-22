@@ -1,6 +1,6 @@
 # Adapter: vmangos 1.12 (reference implementation)
 
-Repository `mcm-tortoise-vmangos-core` (remote `upstream` = vmangos/core), branch `main`, at API 1.79 (tag `mcm-api-1.79`; first freeze tag `mcm-api-1.0` at API 1.73, commit `ac3682aa7`). Everything in `spec/` describes this core; this file lists only what is specific to it.
+Repository `mcm-tortoise-vmangos-core` (remote `upstream` = vmangos/core), branch `main`, at API 1.79 (tag `mcm-api-1.79`; first freeze tag `mcm-api-1.0` at API 1.73). Everything in `spec/` describes this core; this file lists only what is specific to it.
 
 | item | value |
 |---|---|
