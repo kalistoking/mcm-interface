@@ -1,6 +1,6 @@
 # G. Stability
 
-State at API 1.79 (reference core `mcm-tortoise-vmangos-core`, `main` at `9c40aa944`, 2026-12-21; each statement below was checked against that code). "Frozen" = changing it is a major change (every module rebuilt) or breaks the acceptance checks; "moving" = expected to change within major 1, or not yet settled.
+State at API 1.79 (reference core `mcm-tortoise-vmangos-core`, tag `mcm-api-1.79`; each statement below was checked against that code). "Frozen" = changing it is a major change (every module rebuilt) or breaks the acceptance checks; "moving" = expected to change within major 1, or not yet settled.
 
 ## G.0 Freeze state
 - The tag `mcm-api-1.0` exists on the core (annotated, 2026-12-19, commit `ac3682aa7`, API **1.73**; message: installer proof, 150/150 modules, gates green). It is an ancestor of `main`; 87 first-parent commits lie between the tag and `9c40aa944` (`git rev-list --first-parent --count ac3682aa7..9c40aa944`). It is the default baseline of `tools/mcm/abi_diff.py`; with the tag present `abi/pre-freeze-corrections.txt` is refused (and the file was removed, `54ff68e5b`).

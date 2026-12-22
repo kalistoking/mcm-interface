@@ -1,6 +1,6 @@
 # Divergences
 
-The code of the reference core at 1.79 (`mcm-tortoise-vmangos-core` `main`, `9c40aa944`, 2026-12-21) wins in every row. Only the rows that the 1.78/1.79 changes touch were checked again (rows 15, 16, 17, 19, 24 and part 2 row 2: hook id 62, one export entry, no new virtual, `abi/enums.txt` only); the others were last checked at 1.77 and the files they cite were not changed since (`git diff 14de21df7..9c40aa944` on `src/game/Mcm`, `abi`, `tools/mcm`: header comments, `MCM_API_MINOR`, hook 62, `abi/enums.txt`, one export line, path defaults in two scripts). `spec/` follows the code.
+The code of the reference core at 1.79 (`mcm-tortoise-vmangos-core` tag `mcm-api-1.79`) wins in every row. Only the rows that the 1.78/1.79 changes touch were checked again (rows 15, 16, 17, 19, 24 and part 2 row 2: hook id 62, one export entry, no new virtual, `abi/enums.txt` only); the others were last checked at 1.77 and the files they cite were not changed since (`git diff 14de21df7..9c40aa944` on `src/game/Mcm`, `abi`, `tools/mcm`: header comments, `MCM_API_MINOR`, hook 62, `abi/enums.txt`, one export line, path defaults in two scripts). `spec/` follows the code.
 
 ## 1. The 2026-12-15 spec (the draft spec, API ~1.8) against the code
 

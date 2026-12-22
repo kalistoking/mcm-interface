@@ -2,8 +2,8 @@
 
 The module contract (MCM) between a game core and its C++ modules: how a module is identified, refused or loaded, what it may bind to, which hooks and registries it gets, and what is frozen. Core-neutral; no module is described here.
 
-**Version described: MCM API 1.79** (`MCM_API_MAJOR 1`, `MCM_API_MINOR 79`, core family `vmangos-1.12`). The contract was frozen as 1.0 by the tag `mcm-api-1.0` on the core (API 1.73, 2026-12-19); minors 74-79 are additive (`CHANGES.md`). Freeze state: `spec/G-stability.md` G.0.
-**Reference implementation:** the core repository `mcm-tortoise-vmangos-core`, branch `main`, commit `9c40aa944` (2026-12-21). Source of truth, in this order: the code (`src/game/Mcm/*.h`, `src/mangosd/DynamicModules.cpp`, `modules/ModulesLoader.cpp.in.cmake`, `modules/CMakeLists.txt`, `tools/mcm/`, `abi/`), then the core's `MCM-ADAPTER.md`. Where this text and the code disagree, the code wins; known disagreements are in `DIVERGENCES.md`.
+**Version described: MCM API 1.79** (`MCM_API_MAJOR 1`, `MCM_API_MINOR 79`, core family `vmangos-1.12`). The contract is frozen at API 1.79 by the tag `mcm-api-1.79` on the core repository `mcm-tortoise-vmangos-core`; later minors are additive (`CHANGES.md`). Freeze state: `spec/G-stability.md` G.0.
+**Reference implementation:** the core repository `mcm-tortoise-vmangos-core`, tag `mcm-api-1.79`. Source of truth, in this order: the code (`src/game/Mcm/*.h`, `src/mangosd/DynamicModules.cpp`, `modules/ModulesLoader.cpp.in.cmake`, `modules/CMakeLists.txt`, `tools/mcm/`, `abi/`), then the core's `MCM-ADAPTER.md`. Where this text and the code disagree, the code wins; known disagreements are in `DIVERGENCES.md`.
 
 ## Documents
 
