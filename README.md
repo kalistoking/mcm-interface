@@ -5,6 +5,8 @@ The module contract (MCM) between a game core and its C++ modules: how a module 
 **Version described: MCM API 1.79** (`MCM_API_MAJOR 1`, `MCM_API_MINOR 79`, core family `vmangos-1.12`). The contract is frozen at API 1.79 by the tag `mcm-api-1.79` on the core repository `mcm-tortoise-vmangos-core`; later minors are additive (`CHANGES.md`). Freeze state: `spec/G-stability.md` G.0.
 **Reference implementation:** the core repository `mcm-tortoise-vmangos-core`, tag `mcm-api-1.79`. Source of truth, in this order: the code (`src/game/Mcm/*.h`, `src/mangosd/DynamicModules.cpp`, `modules/ModulesLoader.cpp.in.cmake`, `modules/CMakeLists.txt`, `tools/mcm/`, `abi/`), then the core's `MCM-ADAPTER.md`. Where this text and the code disagree, the code wins; known disagreements are in `DIVERGENCES.md`.
 
+**To install a server** use the core repository (`mcm-tortoise-vmangos-core`: "Quick install" in its README, then `AGENTS.md`) together with the database repository; this repository is the specification only. See `REVIEW.md` for what to look at.
+
 ## Documents
 
 | file | content |
